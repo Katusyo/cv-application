@@ -1,33 +1,35 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
-function Person () {
-  const [person, setPerson] = useState({
-    firstName: "Cloud",
-    lastName: "Strife"
-    email: "example@gmail.com"
-    phoneNumber: "123-456-78910"
-  });
-}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [person, setPerson] = useState({
+    firstName: "Cloud",
+    lastName: "Strife",
+    email: "example@gmail.com",
+    phoneNumber: "123-456-78910"
+  });
+
+  const [school, setSchool] = useState({
+    schoolName: "Midgar University",
+    schoolMajor: "Swordsman",
+    startYear: "2015",
+    endYear: "2019"
+  });
+
+  const [company, setCompany] = useState({
+    companyName: "Shinra",
+    companyJob: "Soldier",
+    jobDetails: "",
+    startYear: "2021",
+    endYear: "2026"
+  });
 
   return (
     <>
       <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-        </div>
-        <div>
-          <h1>General Information</h1>
-          <p>
-            Name, email, and phone number
-          </p>
-        </div>
+        <h1>General Information</h1>
+
         <label>
           First Name:
           <input
@@ -83,96 +85,158 @@ function App() {
             }
           />
         </label>
-
       </section>
 
-      <div className="ticks"></div>
+      <section id="preview">
+        <h1>{person.firstName} {person.lastName}</h1>
+        <p>{person.email}</p>
+        <p>{person.phoneNumber}</p>
+
+        <h2>{school.schoolName}</h2>
+        <p>{school.schoolMajor}</p>
+        <p>{school.startYear} - {school.endYear}</p>
+
+        <h2>{company.companyName}</h2>
+        <p>{company.companyJob}</p>
+        <p>{company.jobDetails}</p>
+        <p>{company.startYear} - {company.endYear}</p>
+      </section>
 
       <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Educational Experience</h2>
-          <p>School names, title of study, and date of study</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Practical Experience</h2>
-          <p>Company names, position titles, responsibilities, and date at the company</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                Submit CV
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Save CV
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                Edit CV
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Delete CV
-              </a>
-            </li>
-          </ul>
-        </div>
+        <h1>Educational Experience</h1>
+
+        <label>
+          School:
+          <input
+            type="text"
+            value={school.schoolName}
+            onChange={(e) =>
+              setSchool((prevSchool) => ({
+                ...prevSchool,
+                schoolName: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          Major:
+          <input
+            type="text"
+            value={school.schoolMajor}
+            onChange={(e) =>
+              setSchool((prevSchool) => ({
+                ...prevSchool,
+                schoolMajor: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          Start of Study:
+          <input
+            type="number"
+            value={school.startYear}
+            onChange={(e) =>
+              setSchool((prevSchool) => ({
+                ...prevSchool,
+                startYear: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          End of Study:
+          <input
+            type="number"
+            value={school.endYear}
+            onChange={(e) =>
+              setSchool((prevSchool) => ({
+                ...prevSchool,
+                endYear: e.target.value
+              }))
+            }
+          />
+        </label>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <section id="social">
+        <h1>Practical Experience</h1>
+
+        <label>
+          Company name:
+          <input
+            type="text"
+            value={company.companyName}
+            onChange={(e) =>
+              setCompany((prevCompany) => ({
+                ...prevCompany,
+                companyName: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          Job Title:
+          <input
+            type="text"
+            value={company.companyJob}
+            onChange={(e) =>
+              setCompany((prevCompany) => ({
+                ...prevCompany,
+                companyJob: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          Job Description:
+          <textarea
+            type="text"
+            value={company.jobDetails}
+            onChange={(e) =>
+              setCompany((prevCompany) => ({
+                ...prevCompany,
+                jobDetails: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          Start Year:
+          <input
+            type="number"
+            value={company.startYear}
+            onChange={(e) =>
+              setCompany((prevCompany) => ({
+                ...prevCompany,
+                startYear: e.target.value
+              }))
+            }
+          />
+        </label>
+
+        <label>
+          End Year:
+          <input
+            type="number"
+            value={company.endYear}
+            onChange={(e) =>
+              setCompany((prevCompany) => ({
+                ...prevCompany,
+                endYear: e.target.value
+              }))
+            }
+          />
+        </label>
+      </section>
     </>
-  )
+  );
 }
 
 export default App
